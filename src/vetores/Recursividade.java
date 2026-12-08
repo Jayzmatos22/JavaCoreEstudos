@@ -21,6 +21,17 @@ public class Recursividade {
         return  v[i] + somaVetor(v, i+1);
     }
 
+    public static int potencia(int base, int exp){
+        if (base != 0 && exp == 0) return 1;
+        if (base == 0 && exp > 0) return 0;
+
+        if (base == 0 && exp == 0) return -1;
+
+        // exemplo -  2⁴ = 2 × 2 × 2 × 2
+        return base * potencia(base, exp-1);
+
+    }
+
     public static void main(String[] args){
         Long resultado = fatorial(10);
         System.out.println(resultado);
@@ -33,6 +44,9 @@ public class Recursividade {
 
         int resultadoSoma = somaVetor(exemplo2, 0);
         System.out.println("resultado vetor: " +resultadoSoma);
+
+        int pt = potencia(20, 4);
+        System.out.println("resultado potencia: " +pt);
 
     }
 
