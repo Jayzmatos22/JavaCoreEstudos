@@ -1,5 +1,6 @@
 package map;
 
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -101,6 +102,43 @@ public class HashMapExercicios {
         estoque.merge("pendrive", 10, Integer::sum);
 
         System.out.println("após merge: "+estoque);
+
+        //
+        List<String> un20 = estoque.entrySet().stream()
+                .filter(p -> p.getValue() > 20)
+                .map(Map.Entry::getKey)
+                .sorted(Comparator.naturalOrder())
+                .toList();
+
+        System.out.println("+20u ordem: "+un20);
+
+        String maior = estoque.entrySet().stream()
+                .max(Comparator.comparing(Map.Entry::getValue))
+                .map(Map.Entry::getKey)
+                .orElseThrow();
+
+        System.out.println("maior nome: "+maior);
+
+        // máximo entre o atual e novo - Math::max
+        estoque.merge("mouse", 46, Integer::max);
+
+        Map<String, List<String>> grupoNomes = categoria.entrySet().stream()
+                        .collect(Collectors.groupingBy(Map.Entry::getValue, Collectors.mapping(
+                                Map.Entry::getKey, Collectors.toList()
+                        )));
+
+        Map<String, Long> qtdCat = categoria.entrySet().stream()
+                        .collect(Collectors.groupingBy(Map.Entry::getValue, Collectors.counting()));
+
+        Map<Boolean, List<String>> filtro500 = preco.entrySet().stream()
+                        .collect(Collectors.partitioningBy(p -> p.getValue() > 500,
+                                Collectors.mapping(Map.Entry::getKey, Collectors.toList())));
+
+        System.out.println("atualizado: "+estoque);
+        System.out.println("grupoNomes: "+grupoNomes);
+        System.out.println("quantidade por categoria: "+qtdCat);
+        System.out.println("filtro 500 por categoria: "+filtro500);
+
 
     }
 }
