@@ -4,6 +4,7 @@ import modelo.Produto;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Série completa de sorted. A lista original nunca é alterada.
@@ -48,6 +49,15 @@ public class SortedExercicios {
                 .map(Produto::getNome)
                 .toList();
         System.out.println("6. 3 mais baratos com estoque: " + tresMaisBaratos);
+
+        // COmeça com C e está entre 4000-5000
+        List<String> filtroVariado = produtos.stream()
+                .filter(
+                        p -> p.getPreco() > 4000 && p.getPreco() < 5000
+                                && p.getNome().toLowerCase().charAt(0) == 'c')
+                .map(Produto::getNome)
+                .collect(Collectors.toList());
+        System.out.println("Começa com c e está entre 800-900: " + filtroVariado);
     }
 
     private static void imprimir(String titulo, List<Produto> lista) {
