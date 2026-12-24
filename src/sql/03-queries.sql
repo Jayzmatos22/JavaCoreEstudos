@@ -25,3 +25,27 @@ FROM livro;
 select round(avg(ano_publicacao), 1) as media from livro;
 
 select count(*) as quantos_a from livro where titulo ilike '%a%';
+
+
+
+SELECT genero, COUNT(*) AS quantidade
+FROM livro
+GROUP BY genero;
+
+
+select genero, count(*) as qtd from livro group by genero having count(*) = 7;
+
+
+select genero, count(*) as qtd from livro group by genero having count(*) = 7;
+
+
+select genero, count(*) from livro group by genero;
+select genero, count(*) from livro group by genero order by count(*) desc;
+
+select genero, MIN(ano_publicacao) from livro group by genero;
+
+select genero, round(avg(ano_publicacao)) from livro group by genero;
+
+select distinct genero from livro group by genero having count(*) > 1;
+
+select genero, count(*) from livro where ano_publicacao > 1900 group by genero;
