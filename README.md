@@ -8,14 +8,16 @@
 Exercícios resolvidos nos meus estudos de **Java Core** e **SQL (PostgreSQL)**, organizados por assunto.
 
 ```
+pom.xml              → build Maven (Java 21 + JUnit)
 src/
-├── java/   → exercícios de Java Core (Java 21, sem build tool)
-└── sql/    → scripts SQL + docker-compose do Postgres
+├── main/java/       → exercícios de Java Core
+├── test/java/       → testes JUnit (mesmos pacotes do main)
+└── sql/             → scripts SQL + docker-compose do Postgres
 ```
 
 ---
 
-## ☕ Java Core — `src/java`
+## ☕ Java Core — `src/main/java`
 
 Feito entre 01/09/2026 e 04/10/2026.
 
@@ -38,21 +40,32 @@ Feito entre 01/09/2026 e 04/10/2026.
 
 ### Rodando
 
+O projeto usa o **Maven Wrapper**, então não precisa ter o Maven instalado.
+
 PowerShell:
 
 ```powershell
-javac -d out (Get-ChildItem -Recurse src/java -Filter *.java).FullName
-java -cp out sorted.SortedExercicios
+.\mvnw.cmd compile
+java -cp target/classes sorted.SortedExercicios
 ```
 
 Bash:
 
 ```bash
-javac -d out $(find src/java -name "*.java")
-java -cp out sorted.SortedExercicios
+./mvnw compile
+java -cp target/classes sorted.SortedExercicios
 ```
 
-> No IntelliJ, `src/java` é a raiz de código (*Sources Root*).
+### Testes
+
+Os testes ficam em `src/test/java`, espelhando os pacotes de `src/main/java`.
+
+```powershell
+.\mvnw.cmd test                              # roda todos
+.\mvnw.cmd test -Dtest=FineCalculatorTest    # roda uma classe só
+```
+
+> No IntelliJ, abra o `pom.xml` e clique em **Load Maven Project**. Depois disso os testes rodam pelo ícone ▶ ao lado de cada `@Test`.
 
 ---
 
