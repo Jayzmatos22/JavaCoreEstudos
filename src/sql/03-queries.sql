@@ -49,3 +49,22 @@ select genero, round(avg(ano_publicacao)) from livro group by genero;
 select distinct genero from livro group by genero having count(*) > 1;
 
 select genero, count(*) from livro where ano_publicacao > 1900 group by genero;
+
+
+select livro.titulo, autor.nome from livro inner join autor on livro.autor_id = autor.id;
+
+select l.livro, a.autor from livro inner join autor a on l.autor_id = a.id;
+
+select l.titulo as titulo_livro, a.nome as nome_autor from livro l inner join autor a on l.autor_id = a.id;
+
+select l.titulo, a.nome from livro l left join autor a on l.autor_id = a.id;
+
+select a.nome as nome_autor, l.titulo as titulo_livro from autor a left join livro l on a.id = l.autor_id;
+
+select livro.titulo from livro where livro.autor_id IS NULL;
+
+select * from autor as a left join livro l on a.id = l.autor_id where l.autor_id IS NULL;
+
+select a.nome, count(l.autor_id) as total_livros from autor as a left join livro l on l.autor_id = a.id group by a.nome;
+
+select * from livro as l inner join autor a on l.autor_id = a.id where a.nacionalidade = 'India' order by ano_publicacao;

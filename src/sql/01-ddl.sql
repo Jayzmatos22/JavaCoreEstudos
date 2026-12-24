@@ -17,3 +17,28 @@ CREATE TABLE livro (
                        titulo VARCHAR(150) NOT NULL,
                        ano_publicacao INT
 );
+
+alter table livro add column genero varchar(50);
+
+CREATE TABLE autor (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome varchar(100) not null,
+    nacionalidade varchar(50)
+);
+
+alter table livro add column autor_id bigint references autor(id);
+
+
+INSERT INTO autor (nome, nacionalidade) VALUES
+                                            ('Machado de Assis', 'Brasil'),
+                                            ('George Orwell', 'India'),
+                                            ('Frank Herbert', 'Estadunidense'),
+                                            ('Franz Kafka', 'Imperio Austro-Hungaro');
+
+
+update livro set autor_id = 4 where id = 25;
+UPDATE livro
+SET autor_id = 1
+WHERE id = 28;
+
+update livro set autor_id = 2 where id = 14;

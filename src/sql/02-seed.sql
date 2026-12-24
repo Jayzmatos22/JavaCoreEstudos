@@ -14,3 +14,16 @@ INSERT INTO livro (titulo, ano_publicacao) VALUES
                                                ('A Sombra do Vento', 2001),
                                                ('A Menina que Roubava Livros', 2005),
                                                ('O Problema dos Três Corpos', 2008);
+
+INSERT INTO livros (titulo, ano_publicacao) VALUES
+                                                ('O Código Da Vinci', NULL),
+                                                ('A Arte da Guerra', NULL),
+                                                ('O Pequeno Príncipe', NULL),
+                                                ('Crime e Castigo', NULL),
+                                                ('A Metamorfose', NULL),
+                                                ('Orgulho e Preconceito', NULL),
+                                                ('O Senhor dos Anéis: A Sociedade do Anel', NULL),
+                                                ('Memórias Póstumas de Brás Cubas', NULL),
+                                                ('As Crônicas de Nárnia', NULL),
+                                                ('O Alquimista', NULL);
+
