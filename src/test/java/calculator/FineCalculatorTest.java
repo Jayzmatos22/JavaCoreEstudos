@@ -28,6 +28,20 @@ class FineCalculatorTest {
     }
 
     @Test
+    @DisplayName("devolução 1 dia após o prazo gera multa de R$ 0,50")
+    void shouldChargeFineForOneDayLate(){
+        // arrange
+        LocalDate dueDate = LocalDate.of(2026, 10, 15);
+        LocalDate returnDate = LocalDate.of(2026, 10, 16);
+
+        // act
+        BigDecimal fine = calculator.calculate(dueDate, returnDate);
+
+        // assert
+        assertThat(fine).isEqualByComparingTo("0.50");
+    }
+
+    @Test
     @DisplayName("data de devolução nula lança exceção")
     void shouldThrowWhenReturnDateIsNull(){
         LocalDate dueDate = LocalDate.of(2026, 10, 15);
@@ -67,6 +81,18 @@ class FineCalculatorTest {
         assertThatThrownBy(() -> calculator.calculate(null, returnDate))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Datas não podem ser nulas");
+    }
+
+
+    @Test
+    @DisplayName("devolução antes do prazo gera multa de R$ 0.0")
+    void shouldNotChargeFineWhenReturnedBeforeDue(){
+        LocalDate dueDate = LocalDate.of(2026, 12, 12);
+        LocalDate returnDate = LocalDate.of(2026, 12, 11);
+
+        BigDecimal fine = calculator.calculate(dueDate, returnDate);
+
+        assertThat(fine).isEqualByComparingTo("0");
     }
 
 
