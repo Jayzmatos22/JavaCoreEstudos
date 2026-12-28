@@ -1,8 +1,6 @@
-package interfaces;
+package interfaces.example1;
 
-import java.time.LocalDate;
-
-public class Livro extends ItemAcervo{
+public class Livro extends ItemAcervo {
 
     public Livro(String titulo){
         super(titulo);

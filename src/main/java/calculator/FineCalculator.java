@@ -1,12 +1,19 @@
 package calculator;
 
+import interfacesEAbstracoes.example2.PoliticaMulta;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-public class FineCalculator {
+public class FineCalculator  {
 
-    private static final BigDecimal DAILY_FINE = new BigDecimal("0.50");
+    private final PoliticaMulta politicaMulta;
+
+    public FineCalculator(PoliticaMulta politicaMulta) {
+        this.politicaMulta = politicaMulta;
+    }
+
 
     public BigDecimal calculate(LocalDate dueDate, LocalDate returnDate) {
         if (dueDate == null || returnDate == null) {
@@ -22,6 +29,6 @@ public class FineCalculator {
         }
 
         long daysLate = ChronoUnit.DAYS.between(dueDate, returnDate);
-        return DAILY_FINE.multiply(BigDecimal.valueOf(daysLate));
+        return politicaMulta.calcularMultaAtraso(daysLate);
     }
 }

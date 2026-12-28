@@ -1,6 +1,4 @@
-package interfaces;
-
-import java.time.LocalDate;
+package interfaces.example1;
 
 public class Dvd extends ItemAcervo {
 

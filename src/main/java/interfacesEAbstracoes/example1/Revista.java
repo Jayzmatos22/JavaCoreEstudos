@@ -1,6 +1,6 @@
-package interfaces;
+package interfaces.example1;
 
-public class Revista extends ItemAcervo{
+public class Revista extends ItemAcervo {
 
     public Revista(String titulo){
         super(titulo);

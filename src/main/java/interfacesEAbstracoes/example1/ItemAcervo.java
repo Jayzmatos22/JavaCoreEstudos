@@ -1,10 +1,11 @@
-package interfaces;
+package interfaces.example1;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public abstract class ItemAcervo {
 
-    protected String titulo;
+    private final String titulo;
 
     public ItemAcervo(String titulo){
         this.titulo = titulo;
@@ -32,5 +33,14 @@ public abstract class ItemAcervo {
         LocalDate retiradaLivro = LocalDate.of(2026, 9, 5);
         LocalDate vencimentoLivro = livro.calcularVencimento(retiradaLivro);
         System.out.println("livro: "+vencimentoLivro);
+
+        LocalDate hoje = LocalDate.now();
+        System.out.println("acervo: ");
+        List<ItemAcervo> acervos = List.of(dvd, revista, livro);
+
+        for (ItemAcervo acervo : acervos){
+            LocalDate data = acervo.calcularVencimento(hoje);
+            System.out.println("objeto: "+acervo.titulo+", data: "+data);
+        }
     }
 }
