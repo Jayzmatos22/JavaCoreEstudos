@@ -11,6 +11,9 @@ public class FineCalculator  {
     private final PoliticaMulta politicaMulta;
 
     public FineCalculator(PoliticaMulta politicaMulta) {
+        if (politicaMulta == null) {
+            throw new IllegalArgumentException("Política de multa não pode ser nula");
+        }
         this.politicaMulta = politicaMulta;
     }
 
