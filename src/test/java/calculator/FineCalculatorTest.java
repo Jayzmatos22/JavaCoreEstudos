@@ -1,7 +1,9 @@
 package calculator;
 
+import interfacesEAbstracoes.example2.MultaPadrao;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -11,11 +13,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class FineCalculatorTest {
 
-    private final FineCalculator calculator = new FineCalculator();
+    private final FineCalculator calculator = new FineCalculator(new MultaPadrao());
+    FineCalculator calc = new FineCalculator(dias -> BigDecimal.valueOf(dias));
 
+
+
+    // FINANCE TESTS
     @Test
-    @DisplayName("devolução três dias após o prazo gera multa de R$ 1,50")
-    void shouldChargeFineForEachDayLate(){
+    @DisplayName("devolução três dias após o prazo gera multa de R$ 1.50")
+    void shouldChargeFineForEachDayLate() {
         // arrange
         LocalDate dueDate = LocalDate.of(2026, 10, 15);
         LocalDate returnDate = LocalDate.of(2026, 10, 18);
@@ -29,7 +35,7 @@ class FineCalculatorTest {
 
     @Test
     @DisplayName("devolução 1 dia após o prazo gera multa de R$ 0,50")
-    void shouldChargeFineForOneDayLate(){
+    void shouldChargeFineForOneDayLate() {
         // arrange
         LocalDate dueDate = LocalDate.of(2026, 10, 15);
         LocalDate returnDate = LocalDate.of(2026, 10, 16);
@@ -43,7 +49,7 @@ class FineCalculatorTest {
 
     @Test
     @DisplayName("data de devolução nula lança exceção")
-    void shouldThrowWhenReturnDateIsNull(){
+    void shouldThrowWhenReturnDateIsNull() {
         LocalDate dueDate = LocalDate.of(2026, 10, 15);
         assertThatThrownBy(() -> calculator.calculate(dueDate, null))
                 .isInstanceOf(IllegalArgumentException.class)
@@ -52,7 +58,7 @@ class FineCalculatorTest {
 
     @Test
     @DisplayName("devolução no mesmo dia gera multa de R$ 0.0")
-    void shouldNotChargeFineWhenReturnedOnDueDate(){
+    void shouldNotChargeFineWhenReturnedOnDueDate() {
         LocalDate dueDate = LocalDate.of(2026, 12, 12);
         LocalDate returnDate = LocalDate.of(2026, 12, 12);
 
@@ -63,7 +69,7 @@ class FineCalculatorTest {
 
     @Test
     @DisplayName("devolução antes do prazo gera multa R$ 0.0")
-    void shouldNotChargeFineWhenReturnedIsBeforeDue(){
+    void shouldNotChargeFineWhenReturnedIsBeforeDue() {
         LocalDate dueDate = LocalDate.of(2026, 12, 12);
         LocalDate returnDate = LocalDate.of(2026, 12, 11);
 
@@ -75,7 +81,7 @@ class FineCalculatorTest {
 
     @Test
     @DisplayName("data de prazo nula lança exceção")
-    void shouldThrowWhenDueIsNull(){
+    void shouldThrowWhenDueIsNull() {
         LocalDate returnDate = LocalDate.of(2026, 12, 11);
 
         assertThatThrownBy(() -> calculator.calculate(null, returnDate))
@@ -86,7 +92,7 @@ class FineCalculatorTest {
 
     @Test
     @DisplayName("devolução antes do prazo gera multa de R$ 0.0")
-    void shouldNotChargeFineWhenReturnedBeforeDue(){
+    void shouldNotChargeFineWhenReturnedBeforeDue() {
         LocalDate dueDate = LocalDate.of(2026, 12, 12);
         LocalDate returnDate = LocalDate.of(2026, 12, 11);
 
@@ -95,9 +101,23 @@ class FineCalculatorTest {
         assertThat(fine).isEqualByComparingTo("0");
     }
 
+    @Test
+    @DisplayName("deve devolver data de atraso correta")
+    void shouldReturnCorrectDateDelay() {
+        LocalDate due = LocalDate.of(2026, 11, 28);
+        LocalDate returnDate = LocalDate.of(2026, 12, 3);
+        BigDecimal d = calc.calculate(due, returnDate);
+        assertThat(d).isEqualByComparingTo("5");
+    }
 
-
-
-
-
+    @Test
+    @DisplayName("deve lançar exceção em data nula")
+    void shouldThrowWhenPolicyIsNull() {
+        LocalDate due = LocalDate.of(2026, 11, 28);
+        LocalDate returnDate = LocalDate.of(2026, 12, 3);
+       /* BigDecimal d = nn.calculate(due, returnDate);*/
+        assertThatThrownBy(() -> new FineCalculator(null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Política de multa não pode ser nula");
+    }
 }
