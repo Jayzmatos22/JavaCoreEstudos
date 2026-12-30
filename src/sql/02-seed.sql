@@ -27,3 +27,16 @@ INSERT INTO livros (titulo, ano_publicacao) VALUES
                                                 ('As Crônicas de Nárnia', NULL),
                                                 ('O Alquimista', NULL);
 
+
+INSERT INTO emprestimo (id_livro, id_leitor, data_emprestimo, data_devolucao) VALUES
+                                                                                  (9,  1, '2026-12-01', '2026-12-10'), -- Leitor 1 (2º emp.), devolvido
+                                                                                  (14, 1, '2026-12-15', NULL),         -- Leitor 1 (3º emp.), em aberto
+                                                                                  (25, 2, '2026-12-18', '2026-12-22'), -- Livro 25 para o Leitor 2, devolvido
+                                                                                  (10, 3, '2026-12-20', NULL);         -- Leitor 3, em aberto
+
+-- Bloco 2: Omitindo data_emprestimo para acionar o DEFAULT current_date (3 registros)
+INSERT INTO emprestimo (id_livro, id_leitor, data_devolucao) VALUES
+                                                                 (28, 1, NULL),                       -- Leitor 1 (4º emp.), em aberto
+                                                                 (11, 2, '2026-12-26'),               -- Leitor 2, devolvido hoje
+                                                                 (25, 3, NULL);                       -- Livro 25 para o Leitor 3 (em aberto)
+

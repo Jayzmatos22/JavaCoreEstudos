@@ -1,4 +1,4 @@
-package interfaces.example1;
+package interfacesEAbstracoes.example1;
 
 import java.time.LocalDate;
 import java.util.List;

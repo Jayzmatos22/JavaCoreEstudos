@@ -42,3 +42,23 @@ SET autor_id = 1
 WHERE id = 28;
 
 update livro set autor_id = 2 where id = 14;
+
+create table emprestimo (
+                            id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                            id_livro bigint references livro(id),
+                            id_autor bigint references autor(id),
+                            data_emprestimo date not null default current_date,
+                            data_devolucao date
+);
+
+create table leitor (
+                        id bigint generated ALWAYS as identity primary key,
+                        nome varchar(100) not null,
+                        email varchar(50) not null UNIQUE
+);
+
+
+insert into leitor (nome, email) values ('joao silva', 'joao00@gmail.com'),
+                                        ('mateus augusto', 'mateus54@gmail.com'),
+                                        ('maria alencar', 'maria14@gmail.com'),
+                                        ('magda oliveira', 'magda123@gmail.com');

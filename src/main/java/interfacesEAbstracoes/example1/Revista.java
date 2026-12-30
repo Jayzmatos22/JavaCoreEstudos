@@ -1,4 +1,4 @@
-package interfaces.example1;
+package interfacesEAbstracoes.example1;
 
 public class Revista extends ItemAcervo {
 
