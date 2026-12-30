@@ -3,6 +3,8 @@ package calculator;
 import interfacesEAbstracoes.example2.MultaEstudante;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -53,6 +55,20 @@ public class MultaEstudanteTest {
         BigDecimal fine = new MultaEstudante().calcularMultaAtraso(100);
 
         assertThat(fine).isEqualByComparingTo("25.0");
+    }
+
+
+    @ParameterizedTest(name = "{0} dias de atraso gera multa = {1}")
+    @CsvSource({
+        "0, 0.00",
+        "2, 0.50",
+        "10, 2.50",
+        "1000, 250.00",
+        "111, 27.75"
+    })
+    void shouldChargeCorrectFineForDays(long dias, BigDecimal valorEsperado){
+        BigDecimal fine = new MultaEstudante().calcularMultaAtraso(dias);
+        assertThat(fine).isEqualByComparingTo(valorEsperado);
     }
 
 
