@@ -1,8 +1,11 @@
 package calculator;
 
+import interfacesEAbstracoes.example2.MultaEstudante;
 import interfacesEAbstracoes.example2.MultaPadrao;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 
 import java.math.BigDecimal;
@@ -119,5 +122,21 @@ class FineCalculatorTest {
         assertThatThrownBy(() -> new FineCalculator(null))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Política de multa não pode ser nula");
+    }
+
+
+    @ParameterizedTest(name = "Contagem: empréstimo {0} - devolução {1} - atraso {2}")
+    @CsvSource({
+            "2028-01-03, 2028-02-01, 29",
+            "2026-12-30, 2027-01-11, 12",
+            "2027-02-10, 2027-02-21, 11",
+            "2029-12-20, 2030-01-10, 21",
+            "2026-10-20, 2027-01-11, 83",
+            "2028-02-28, 2028-03-01, 2",
+            "2027-02-28, 2027-03-01, 1",
+    })
+    void shouldCountCorrectIntervalDates(LocalDate dueDate, LocalDate returnDate, BigDecimal diasEsperado) {
+        BigDecimal  d = calc.calculate(dueDate, returnDate);
+        assertThat(d).isEqualByComparingTo(diasEsperado);
     }
 }
